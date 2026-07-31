@@ -2996,6 +2996,28 @@ export default function App() {
         )}
         </>
         )}
+
+        <div style={{ marginTop: 32, textAlign: "center" }}>
+          <a
+            href="https://buy.stripe.com/7sY4gy79F29C1aY3TsdIA01"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-block",
+              padding: "10px 20px",
+              borderRadius: 10,
+              border: "1px solid #E2DBEF",
+              color: "#57507A",
+              fontFamily: "'Space Mono', monospace",
+              fontSize: 11.5,
+              letterSpacing: 1,
+              textDecoration: "none",
+              textTransform: "uppercase",
+            }}
+          >
+            ♥ Soutenir en faisant un don
+          </a>
+        </div>
       </div>
     </div>
   );
