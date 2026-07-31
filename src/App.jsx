@@ -1206,7 +1206,7 @@ function StatBar({ label, value, color, desc }) {
   const [showInfo, setShowInfo] = useState(false);
   return (
     <div style={{ marginBottom: 10 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "#4A4368", marginBottom: 3, fontFamily: "'Space Mono', monospace" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12.5, fontWeight: 600, color: "#4A4368", marginBottom: 3, fontFamily: "'Inter', sans-serif" }}>
         <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
           {label}
           <button
@@ -2195,7 +2195,7 @@ export default function App() {
 
         ctx.textAlign = "left";
         ctx.fillStyle = "#6B6285";
-        ctx.font = '700 26px "Space Mono", monospace';
+        ctx.font = "700 26px Inter, sans-serif";
         ctx.fillText(s.label.toUpperCase(), x0, y0);
 
         ctx.textAlign = "right";
