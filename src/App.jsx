@@ -753,18 +753,19 @@ function lateCareerWear(index) {
   };
 }
 
-// Les Diapason — a recurring awards ceremony, every 4 seasons. Nomination depends on
-// the current Note; winning is a weighted roll (better Note = better odds, not guaranteed).
+// Les Diapason — a recurring awards ceremony, every 4 seasons. Reaching the threshold only
+// gives a 50% chance of nomination; winning is a separate weighted roll (better Note = better odds, not guaranteed).
 const AWARDS_NAME = "Les Diapason";
 const AWARDS_FREQUENCY = 4;
 const AWARDS_NOMINATION_THRESHOLD = 65;
+const AWARDS_NOMINATION_CHANCE = 0.5;
 
 function maybeApplyAwards(statsInput, seasonIndex) {
   if ((seasonIndex + 1) % AWARDS_FREQUENCY !== 0) {
     return { statsOut: statsInput, awardsResult: null };
   }
   const note = computeLegendNote(statsInput);
-  if (note < AWARDS_NOMINATION_THRESHOLD) {
+  if (note < AWARDS_NOMINATION_THRESHOLD || Math.random() >= AWARDS_NOMINATION_CHANCE) {
     return { statsOut: statsInput, awardsResult: { nominated: false } };
   }
   const winChance = Math.min(0.1, Math.max(0.015, (note - 55) / 300));
