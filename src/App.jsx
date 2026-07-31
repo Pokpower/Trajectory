@@ -2981,10 +2981,20 @@ export default function App() {
                 setBackgroundId(null);
                 setGenreId(null);
                 setStats(null);
+                setSeasonIndex(0);
                 setSeasonEvent(null);
                 setHistory([]);
+                setPhase("choice");
+                setLastOutcome(null);
                 setUsedEvents([]);
                 setNewlyUnlocked([]);
+                setConfirmingRetire(false);
+                setFateEventUsed(false);
+                setPendingSeasonState(null);
+                setActiveFateEvent(null);
+                setScoreSubmitted(false);
+                setSubmittingScore(false);
+                setShareCardReady(false);
                 setChallengeResult(null);
                 setArtistName(randomArtistName(artistGender));
               }}
