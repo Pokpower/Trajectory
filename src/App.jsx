@@ -1136,6 +1136,60 @@ const BADGES = [
     desc: "Atteindre une Note de 95 ou plus.",
     check: (ctx) => ctx.legendaryDone,
   },
+  {
+    id: "perfection",
+    name: "Perfection",
+    desc: "Toutes les stats à 100 en fin de carrière.",
+    check: (ctx) => Object.values(ctx.stats).every((v) => v >= 100),
+  },
+  {
+    id: "elite",
+    name: "Élite",
+    desc: "Toutes les stats à 80 ou plus en fin de carrière.",
+    check: (ctx) => Object.values(ctx.stats).every((v) => v >= 80),
+  },
+  {
+    id: "roi_rap",
+    name: "Roi du Rap",
+    desc: "Terminer une carrière en Rap avec une Note de 85 ou plus.",
+    check: (ctx) => ctx.genreId === "rap" && ctx.legendNote >= 85,
+  },
+  {
+    id: "icone_pop",
+    name: "Icône Pop",
+    desc: "Terminer une carrière en Variété / Pop avec une Note de 85 ou plus.",
+    check: (ctx) => ctx.genreId === "variete" && ctx.legendNote >= 85,
+  },
+  {
+    id: "prodige_electro",
+    name: "Prodige Électro",
+    desc: "Terminer une carrière en Électro avec une Note de 85 ou plus.",
+    check: (ctx) => ctx.genreId === "electro" && ctx.legendNote >= 85,
+  },
+  {
+    id: "legende_rock",
+    name: "Légende Rock",
+    desc: "Terminer une carrière en Rock avec une Note de 85 ou plus.",
+    check: (ctx) => ctx.genreId === "rock" && ctx.legendNote >= 85,
+  },
+  {
+    id: "discret_mais_solide",
+    name: "Discret mais solide",
+    desc: "Terminer une carrière de 10 saisons ou plus sans jamais placer de hit.",
+    check: (ctx) => ctx.history.length >= 10 && ctx.history.every((h) => !h.hit),
+  },
+  {
+    id: "double_diapason",
+    name: "Doublé aux Diapason",
+    desc: "Remporter la cérémonie des Diapason au moins deux fois dans la même carrière.",
+    check: (ctx) => ctx.history.filter((h) => h.awardsWon).length >= 2,
+  },
+  {
+    id: "etoile_filante",
+    name: "Étoile filante",
+    desc: "Prendre sa retraite après une seule saison avec une Note de 50 ou plus.",
+    check: (ctx) => ctx.history.length === 1 && ctx.legendNote >= 50,
+  },
 ];
 
 // ---------- CHALLENGES ----------
@@ -2720,7 +2774,6 @@ export default function App() {
                     </div>
                   )}
                 </div>
-                <StatsPanel stats={stats} />
                 <button onClick={nextSeason} style={primaryButtonStyle(false)}>
                   Saison suivante
                 </button>
@@ -2762,6 +2815,8 @@ export default function App() {
                     </div>
                   </div>
                 )}
+
+                <StatsPanel stats={stats} />
               </div>
             )}
           </div>
